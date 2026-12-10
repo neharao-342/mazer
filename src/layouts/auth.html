@@ -4,12 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ title }} - {{ web_title }}</title>
+    <title>{{ title }} · {{ web_title }}</title>
+    <meta name="theme-color" content="#5a4bda">
     <link rel="stylesheet" href="assets/scss/app.scss">
     <link rel="stylesheet" href="assets/scss/themes/dark/app-dark.scss">
     <link rel="stylesheet" href="assets/scss/pages/auth.scss">
-    <link rel="shortcut icon" href="assets/static/images/logo/favicon.svg" type="image/x-icon">
-    <link rel="shortcut icon" href="assets/static/images/logo/favicon.png" type="image/png">
+    <link rel="icon" href="assets/static/images/logo/favicon.svg" type="image/svg+xml">
 </head>
 
 <body>
@@ -17,6 +17,7 @@
     <div id="auth">
         {% block content %}{% endblock %}
     </div>
+    {% block js %}{% endblock %}
 </body>
 
 </html>

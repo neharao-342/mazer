@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ShopPulse — e-commerce admin dashboard built on the Mazer Bootstrap 5 template.">
+    <meta name="theme-color" content="#5a4bda">
+    <title>{{ title }} · {{ web_title }}</title>
+    <link rel="stylesheet" href="assets/scss/app.scss">
+    <link rel="stylesheet" href="assets/scss/themes/dark/app-dark.scss">
+    <link rel="icon" href="assets/static/images/logo/favicon.svg" type="image/svg+xml">
+    {% block styles %}{% endblock %}
+</head>
+
+<body>
+    <script src="assets/static/js/initTheme.js"></script>
+    <a href="#main-content" class="visually-hidden-focusable position-absolute top-0 start-0 m-2 btn btn-primary btn-sm" style="z-index:2000">Skip to content</a>
+    <div id="app">
+        <div id="sidebar">
+            {% include "src/layouts/sidebar.html" %}
+        </div>
+        <div id="main" class="layout-navbar navbar-fixed">
+            <header>
+                <nav class="navbar navbar-top" aria-label="Top navigation">
+                    <div class="container-fluid gap-2 gap-md-3 flex-nowrap">
+                        <button type="button" class="burger-btn btn btn-link p-0 d-block d-xl-none text-body" aria-label="Open menu">
+                            <i class="bi bi-justify fs-3"></i>
+                        </button>
+
+                        <form class="sp-navbar-search d-none d-md-block" action="orders.html" role="search" id="global-search">
+                            <i class="bi bi-search"></i>
+                            <label for="global-search-input" class="visually-hidden">Search orders</label>
+                            <input id="global-search-input" class="form-control" type="search" name="q" placeholder="Search orders, customers…" autocomplete="off">
+                            <kbd>/</kbd>
+                        </form>
+
+                        <div class="d-flex align-items-center gap-2 gap-sm-3 ms-auto">
+                            <a href="settings.html#data-source" class="source-indicator d-none d-sm-inline-flex" id="source-indicator" data-source="" title="Active data source">
+                                <span class="dot"></span><span class="label">Connecting…</span>
+                            </a>
+
+                            <div class="dropdown">
+                                <button type="button" class="btn btn-link nav-link position-relative p-1 text-body" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" aria-label="Notifications" id="notifications-toggle">
+                                    <i class="bi bi-bell fs-4"></i>
+                                    <span class="badge rounded-pill bg-danger position-absolute top-0 start-100 translate-middle d-none" id="notifications-count" style="font-size:.6rem"></span>
+                                </button>
+                                <div class="dropdown-menu dropdown-menu-end notification-dropdown shadow" aria-labelledby="notifications-toggle">
+                                    <div class="dropdown-header">
+                                        <h6 class="mb-0">Notifications</h6>
+                                        <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" id="notifications-read-all">Mark all as read</button>
+                                    </div>
+                                    <div class="notification-list" id="notifications-list"></div>
+                                </div>
+                            </div>
+
+                            <div class="dropdown">
+                                <a href="#" data-bs-toggle="dropdown" aria-expanded="false" class="text-decoration-none" id="user-menu-toggle" aria-label="Account menu">
+                                    <div class="user-menu d-flex align-items-center">
+                                        <div class="user-name text-end me-3 d-none d-lg-block text-nowrap">
+                                            <h6 class="mb-0 text-gray-600" data-bind="profile.name"><span class="skeleton d-inline-block" style="width:90px"></span></h6>
+                                            <p class="mb-0 text-sm text-gray-600" data-bind="profile.role"></p>
+                                        </div>
+                                        <div class="avatar avatar-md">
+                                            <img src="assets/static/images/faces/2.jpg" alt="" data-bind-src="profile.avatar">
+                                        </div>
+                                    </div>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="user-menu-toggle" style="min-width: 12rem;">
+                                    <li><h6 class="dropdown-header">Signed in as <span data-bind="profile.firstName"></span></h6></li>
+                                    <li><a class="dropdown-item" href="settings.html#profile"><i class="icon-mid bi bi-person me-2"></i> My profile</a></li>
+                                    <li><a class="dropdown-item" href="settings.html"><i class="icon-mid bi bi-gear me-2"></i> Store settings</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="auth-login.html" data-action="logout"><i class="icon-mid bi bi-box-arrow-left me-2"></i> Sign out</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            </header>
+
+            <main id="main-content" tabindex="-1">
+                <div class="sp-page-header">
+                    <div>
+                        {% if breadcrumb %}
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+                                {% for crumb in breadcrumb %}
+                                <li class="breadcrumb-item"><a href="{{ crumb.url }}">{{ crumb.name }}</a></li>
+                                {% endfor %}
+                                <li class="breadcrumb-item active" aria-current="page" data-bind="page.crumb">{{ title }}</li>
+                            </ol>
+                        </nav>
+                        {% endif %}
+                        <h3 data-bind="page.title">{{ heading or title }}</h3>
+                        <p class="sp-page-header__subtitle" data-bind="page.subtitle">{{ subtitle }}</p>
+                    </div>
+                    <div class="sp-page-header__actions">
+                        {% block actions %}{% endblock %}
+                    </div>
+                </div>
+
+                {% block content %}{% endblock %}
+            </main>
+
+            {% include 'src/partials/footer.html' %}
+        </div>
+    </div>
+
+    {% block modals %}{% endblock %}
+
+    <script src="assets/static/js/components/dark.js"></script>
+    <script src="assets/extensions/perfect-scrollbar/perfect-scrollbar.min.js"></script>
+    {% if isDev %}
+    <script src="assets/js/app.js" type="module"></script>
+    {% else %}
+    <script src="assets/compiled/js/app.js"></script>
+    {% endif %}
+    {% block js %}{% endblock %}
+</body>
+
+</html>
