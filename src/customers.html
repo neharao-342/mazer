@@ -1,0 +1,68 @@
+{% set title = 'Customers' %}
+{% set subtitle = 'Understand who buys from you and how often.' %}
+{% set filename = 'customers.html' %}
+{% set breadcrumb = [] %}
+
+{% extends 'src/layouts/app.html' %}
+
+{% block actions %}
+<button type="button" class="btn btn-light" id="export-customers"><i class="bi bi-download me-1"></i>Export CSV</button>
+{% endblock %}
+
+{% block content %}
+<div class="page-content">
+    <section class="row" id="customer-stats" aria-label="Customer summary"></section>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card table-card">
+                <div class="table-toolbar">
+                    <div class="search-input">
+                        <i class="bi bi-search"></i>
+                        <label for="customers-search" class="visually-hidden">Search customers</label>
+                        <input type="search" id="customers-search" class="form-control" placeholder="Search name, email, phone…">
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <label class="visually-hidden" for="filter-segment">Segment</label>
+                        <select id="filter-segment" class="form-select form-select-sm w-auto">
+                            <option value="">All segments</option>
+                            <option value="vip">VIP</option>
+                            <option value="regular">Regular</option>
+                            <option value="new">New</option>
+                        </select>
+                        <label class="visually-hidden" for="filter-city">City</label>
+                        <select id="filter-city" class="form-select form-select-sm w-auto"><option value="">All cities</option></select>
+                    </div>
+                </div>
+                <div class="card-body" id="customers-table"></div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-6">
+            <div class="card">
+                <div class="card-header"><div><h4>Top cities</h4><div class="card-subtitle">Revenue by shipping city</div></div></div>
+                <div class="card-body" id="top-cities"></div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-6">
+            <div class="card">
+                <div class="card-header"><div><h4>Segment mix</h4><div class="card-subtitle">How your customer base splits by value</div></div></div>
+                <div class="card-body" id="segment-mix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block modals %}
+<div class="offcanvas offcanvas-end" tabindex="-1" id="customer-drawer" aria-labelledby="customer-drawer-title" style="width:min(440px,100vw)">
+    <div class="offcanvas-header border-bottom">
+        <h5 class="offcanvas-title" id="customer-drawer-title">Customer</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body" id="customer-drawer-body"></div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script type="module" src="assets/js/shoppulse/pages/customers.js"></script>
+{% endblock %}
