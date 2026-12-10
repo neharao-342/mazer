@@ -1,11 +1,13 @@
 // Import mazer Variables
 
+@import "./../../shoppulse/brand";
 @import "./../../variables";
 @import "~bootstrap/scss/functions";
 @import "~bootstrap/scss/variables";
 @import "~bootstrap/scss/variables-dark";
 @import "~bootstrap/scss/mixins";
 @import "./variables-dark";
+@import "./../../shoppulse/brand-dark";
 @import "./root";
 
 html[data-bs-theme="dark"] {
@@ -46,13 +48,18 @@ html[data-bs-theme="dark"] {
     @import "~bootstrap/scss/placeholders";
 
     
-    // Import fonts
-    @import "./../../fonts";
+    // Import fonts (ShopPulse)
+    @import "./../../shoppulse/fonts";
     
     // Mazer CSS
     @import "./../../mazer";
     
     // Additional dark-mode CSS
     @import "./mazer-dark";
+
+    // ShopPulse components re-applied inside the dark scope (Mazer re-emits
+    // Bootstrap here with higher specificity), then dark-only tweaks.
+    @import "./../../shoppulse/components";
+    @import "./../../shoppulse/components-dark";
     @import "~bootstrap/scss/utilities";
 }

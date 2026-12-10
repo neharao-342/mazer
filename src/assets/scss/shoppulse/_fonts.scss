@@ -1,0 +1,10 @@
+// Plus Jakarta Sans (self-hosted via @fontsource — no external CDN request)
+@each $weight in (400, 500, 600, 700, 800) {
+  @font-face {
+    font-family: "Plus Jakarta Sans";
+    font-style: normal;
+    font-display: swap;
+    font-weight: $weight;
+    src: url("~@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-#{$weight}-normal.woff2") format("woff2");
+  }
+}

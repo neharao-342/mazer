@@ -1,0 +1,73 @@
+// =============================================================================
+// ShopPulse brand tokens
+// -----------------------------------------------------------------------------
+// Imported BEFORE Mazer's `_variables.scss`. Every Mazer/Bootstrap variable is
+// declared with `!default`, so values set here win without editing the
+// original template files. This keeps the customisation upgrade-friendly.
+// =============================================================================
+
+// ---- Palette ---------------------------------------------------------------
+$sp-indigo:      #5a4bda;   // primary brand colour
+$sp-violet:      #8b5cf6;
+$sp-coral:       #ff7a59;   // accent (secondary series in charts, highlights)
+$sp-teal:        #14b8a6;
+$sp-navy:        #1e2a4a;   // headings / strong text
+$sp-slate:       #5e6b85;   // body text
+$sp-surface:     #f4f6fb;   // app background
+$sp-border:      #e6e9f2;
+
+// Mazer derives `$primary` from `$blue`, so both are set.
+$blue:           $sp-indigo;
+$primary:        $sp-indigo;
+$success:        #16a34a;
+$danger:         #e5484d;
+$warning:        #f59e0b;
+$info:           #0ea5e9;
+$green:          $success;
+$red:            $danger;
+$yellow:         $warning;
+$cyan:           $info;
+$light:          #eceef6;   // Mazer default ($gray-400) looks heavy on buttons
+
+// ---- Body & typography -----------------------------------------------------
+$body-bg:            $sp-surface;
+$body-color:         $sp-slate;
+$headings-color:     $sp-navy;
+$font-family-base:   "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$headings-font-weight: 700;
+
+// ---- Shape -----------------------------------------------------------------
+$border-radius:      .5rem;
+$border-radius-sm:   .375rem;
+$border-radius-lg:   .75rem;
+$card-border-radius: .9rem;
+$card-box-shadow:    0 1px 2px rgba(16, 24, 40, .04), 0 6px 18px -6px rgba(30, 42, 74, .10);
+$border-color:       $sp-border;
+
+// ---- Mazer specific --------------------------------------------------------
+$sidebar-link-color:        $sp-navy;
+$sidebar-link-hover-bg:     #f0eefd;
+$sidebar-link-hover-color:  $sp-navy;
+$page-auth-right-bg:        linear-gradient(135deg, $sp-indigo 0%, $sp-violet 60%, $sp-coral 150%);
+$page-error-bg:             $sp-surface;
+
+$theme-colors-light: (
+  'primary':   #eeecfc,
+  'secondary': #eef0f4,
+  'success':   #e7f6ec,
+  'danger':    #fdeced,
+  'warning':   #fef4e2,
+  'info':      #e6f6fd,
+  'dark':      #e3e3e3
+);
+
+$alert-colors: (
+  primary:   (text-color: #fff,     background-color: $sp-indigo),
+  secondary: (text-color: #383d41,  background-color: #ebeef3),
+  success:   (text-color: #fff,     background-color: $success),
+  warning:   (text-color: #3f3a26,  background-color: #fcd47a),
+  danger:    (text-color: #fff,     background-color: $danger),
+  dark:      (text-color: #fff,     background-color: #454546),
+  light:     (text-color: #818182,  background-color: #f9f9f9),
+  info:      (text-color: #fff,     background-color: $info),
+);

@@ -1,3 +1,4 @@
+@import "../shoppulse/brand";
 @import "../variables";
 
 body {
@@ -43,8 +44,36 @@ body {
 
 html[data-bs-theme="dark"] {
     @import "../themes/dark/variables-dark";
+    @import "../shoppulse/brand-dark";
 
     #auth-right {
         background:  url(../../static/images/bg/4853433.png), $page-auth-right-bg;
     }
+}
+
+// ---- ShopPulse login panel ---------------------------------------------------
+#auth {
+    #auth-left {
+        .auth-title { font-size: 2.6rem; letter-spacing: -.03em; }
+        .auth-subtitle { font-size: 1.1rem; line-height: 1.7rem; }
+        .auth-logo { margin-bottom: 4rem; }
+    }
+    #auth-right {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 3rem;
+        color: #fff;
+    }
+    .auth-showcase {
+        max-width: 460px;
+        h2 { color: #fff; font-size: 2rem; letter-spacing: -.02em; }
+        p { color: rgba(255, 255, 255, .8); }
+        .feature { display: flex; gap: .85rem; align-items: flex-start; margin-bottom: 1.1rem; }
+        .feature i { font-size: 1.1rem; width: 2.4rem; height: 2.4rem; border-radius: .7rem; display: grid; place-items: center; background: rgba(255, 255, 255, .16); flex-shrink: 0; }
+        .feature i::before { vertical-align: 0; }
+        .feature strong { display: block; color: #fff; }
+        .feature span { color: rgba(255, 255, 255, .75); font-size: .9rem; }
+    }
+    .demo-hint { background: rgba(90, 75, 218, .08); border: 1px dashed rgba(90, 75, 218, .35); border-radius: .75rem; padding: .75rem 1rem; font-size: .875rem; }
 }

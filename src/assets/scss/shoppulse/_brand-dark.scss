@@ -1,0 +1,30 @@
+// =============================================================================
+// ShopPulse dark theme tokens
+// -----------------------------------------------------------------------------
+// Mazer's dark variables are assigned without `!default`, so these overrides
+// are imported AFTER `themes/dark/_variables-dark.scss`.
+// =============================================================================
+
+$sidebar-bg:               #191a2c;
+$sidebar-link-color:       #a3a6c4;
+$sidebar-link-hover-bg:    #26284a;
+$sidebar-link-hover-color: #fff;
+$sidebar-submenu-color:    $sidebar-link-color;
+$body-bg:                  #11121f;
+$body-color:               #c3c6dc;
+$page-auth-bg:             #11121f;
+$page-auth-right-bg:       linear-gradient(135deg, #2b2470 0%, #4c2a8a 60%, #7a3b3b 150%);
+$page-error-bg:            $body-bg;
+$text-muted:               #8a90b2;
+$link-color:               #a79ff0;
+
+$alert-colors: (
+  primary:   (text-color: #fff,       background-color: #4a3dc4),
+  secondary: (text-color: #383d41,    background-color: #ebeef3),
+  success:   (text-color: #fff,       background-color: #15803d),
+  warning:   (text-color: #3f3a26,    background-color: #eab14a),
+  danger:    (text-color: #fff,       background-color: #d23f44),
+  dark:      (text-color: #fff,       background-color: #454546),
+  light:     (text-color: $body-color, background-color: #f9f9f9),
+  info:      (text-color: #fff,       background-color: #0b87bf),
+);

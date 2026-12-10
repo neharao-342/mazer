@@ -1,3 +1,6 @@
+// ShopPulse brand tokens (must come first: Mazer variables are !default)
+@import "./shoppulse/brand";
+
 // Import mazer Variables
 @import "./variables";
 
@@ -11,11 +14,14 @@ body .bi::before, [class^=bi-]::before, [class*=" bi-"]::before {
     vertical-align: sub;
 }
 
-// Import fonts
-@import "./fonts";
+// Import fonts (ShopPulse: Plus Jakarta Sans replaces Nunito)
+@import "./shoppulse/fonts";
 
 // Perfect Scrollbar
 @import "~perfect-scrollbar/css/perfect-scrollbar.css";
 
 // Mazer CSS
 @import "./mazer";
+
+// ShopPulse components & page styles
+@import "./shoppulse/components";
