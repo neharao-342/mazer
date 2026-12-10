@@ -1,30 +1,32 @@
 {
-  "name": "mazer",
-  "version": "2.3.1",
-  "description": "Free and Open-source Bootstrap 5 Admin Dashboard Template and Landing Page",
+  "name": "shoppulse-admin",
+  "version": "1.0.0",
+  "description": "ShopPulse \u2014 a data-driven e-commerce admin dashboard built by customising the Mazer Bootstrap 5 template.",
   "scripts": {
     "dev": "vite",
+    "api": "node mock/server.cjs",
+    "api:reset": "node mock/server.cjs --reset",
+    "dev:full": "concurrently -n api,web -c magenta,cyan \"npm:api\" \"npm:dev\"",
     "build": "vite build && npm run prettify",
+    "preview": "vite preview",
+    "data:generate": "node scripts/generate-data.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "lint": "eslint .",
     "watch": "vite build --watch",
-    "prod-rtl": "npm run build && rtl",
-    "rtl": "rtlcss -d \"dist/assets/compiled/css\" -e \".rtl.css\" && find . -type f -name '*.rtl.rtl.css' -delete",
     "prettify": "prettier --write 'dist/*.html'",
-    "zip": "bestzip template.zip dist/*",
-    "preview": "vite preview"
+    "zip": "bestzip template.zip dist/*"
   },
-  "author": "zuramai",
+  "author": "ShopPulse Dev (customisation) \u00b7 zuramai (original Mazer template)",
   "license": "MIT",
   "type": "module",
   "keywords": [
-    "bootstrap",
-    "template",
-    "dashboard",
-    "scss",
-    "admin-dashboard",
-    "hacktoberfest",
-    "free-template",
     "bootstrap5",
-    "bootstrap5-template"
+    "admin-dashboard",
+    "e-commerce",
+    "vite",
+    "vanilla-js",
+    "json-server",
+    "mazer"
   ],
   "sponsor": {
     "url": "https://github.com/sponsors/zuramai"
@@ -32,6 +34,7 @@
   "dependencies": {
     "@ckeditor/ckeditor5-build-classic": "^32.0.0",
     "@fontsource/nunito": "^4.5.11",
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
     "@fortawesome/fontawesome-free": "^5.15.4",
     "@icon/dripicons": "^2.0.0-alpha.3",
     "apexcharts": "^3.44.0",
@@ -68,10 +71,15 @@
     "toastify-js": "^1.12.0"
   },
   "devDependencies": {
+    "@eslint/js": "^9",
     "@sweetalert2/theme-dark": "^5.0.15",
     "bestzip": "^2.2.1",
     "browser-sync": "^2.27.11",
     "browser-sync-webpack-plugin": "^2.3.0",
+    "concurrently": "^10.1.0",
+    "eslint": "^9",
+    "globals": "^17.15.0",
+    "json-server": "0.17.4",
     "postcss": "^8.4.20",
     "prettier": "^3.0.3",
     "release-it": "^15.5.1",
@@ -82,20 +90,7 @@
     "vite-plugin-nunjucks": "^0.2.0",
     "vite-plugin-static-copy": "^0.13.1"
   },
-  "release-it": {
-    "hooks": {
-      "before:init": [
-        "npm run prodzip"
-      ]
-    },
-    "npm": {
-      "publish": false
-    },
-    "github": {
-      "release": true,
-      "assets": [
-        "dist.zip"
-      ]
-    }
+  "engines": {
+    "node": ">=18.18"
   }
 }

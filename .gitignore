@@ -12,3 +12,7 @@ dist.zip
 .pnp.*
 dist/*
 template.zip
+# ShopPulse
+mock/.runtime/
+.env.local
+coverage/

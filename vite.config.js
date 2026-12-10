@@ -5,7 +5,6 @@ import { fileURLToPath } from 'url';
 import nunjucks from 'vite-plugin-nunjucks'
 import { viteStaticCopy } from 'vite-plugin-static-copy';
 import sidebarItems from "./src/sidebar-items.json"
-import horizontalMenuItems from "./src/horizontal-menu-items.json"
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -30,9 +29,8 @@ const getVariables = (mode) => {
     Object.keys(files).forEach((filename) => {
         if (filename.includes('layouts')) filename = `layouts/${filename}`
         variables[filename + '.html'] = {
-            web_title: "Mazer Admin Dashboard",
+            web_title: "ShopPulse Admin",
             sidebarItems,
-            horizontalMenuItems,
             isDev: mode === 'development'
         }
     })
@@ -43,37 +41,9 @@ const getVariables = (mode) => {
 // If the value is true, then it will copy the files inside the `dist` folders
 // But if the value is false, it will copy the entire module files and folders
 const modulesToCopy = {
-    "@icon/dripicons": false, // With dist folder = false
-    "@fortawesome/fontawesome-free": false,
-    "rater-js": false,
-    "bootstrap-icons": false,
-    apexcharts: true,
+    // ShopPulse: only the vendor files that the remaining pages load via <script>/<link>.
+    // ApexCharts is imported as an ES module and bundled by Vite instead.
     "perfect-scrollbar": true,
-    flatpickr: true,
-    filepond: true,
-    "filepond-plugin-file-validate-size": true,
-    "filepond-plugin-file-validate-type": true, 
-    "filepond-plugin-image-crop": true,
-    "filepond-plugin-image-exif-orientation": true, 
-    "filepond-plugin-image-filter": true,
-    "filepond-plugin-image-preview": true,
-    "filepond-plugin-image-resize": true,
-    "feather-icons": true,
-    dragula: true,
-    dayjs: false,
-    "chart.js": true,
-    "choices.js": false,
-    parsleyjs: true,
-    sweetalert2: true,
-    summernote: true,
-    jquery: true,
-    quill: true,
-    tinymce: false,
-    "toastify-js": false,
-    "datatables.net": false,
-    "datatables.net-bs5": false,
-    "simple-datatables": true, 
-    jsvectormap: true,
 }
 
 const copyModules = Object.keys(modulesToCopy).map(moduleName => {
@@ -116,6 +86,9 @@ export default defineConfig((env) => ({
                 { src: normalizePath(resolve(__dirname, './src/assets/static')), dest: 'assets' },
                 { src: normalizePath(resolve(__dirname, './dist/assets/compiled/fonts')), dest: 'assets/compiled/css' },
                 { src: normalizePath(resolve(__dirname, "./node_modules/bootstrap-icons/bootstrap-icons.svg")), dest: 'assets/static/images' },
+                // ShopPulse: publish the mock database as a static JSON endpoint (data/db.json)
+                // (minified on copy — the readable version stays in mock/db.json)
+                { src: normalizePath(resolve(__dirname, './mock/db.json')), dest: 'data', transform: (content) => JSON.stringify(JSON.parse(content)) },
                 ...copyModules
             ],
             watch: {
