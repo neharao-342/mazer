@@ -1,4 +1,4 @@
-this is .yml file 
+
 # CI + live demo deployment to GitHub Pages
 #  - every push / PR: install, lint, unit-test, build
 #  - pushes to main: publish dist/ to GitHub Pages
