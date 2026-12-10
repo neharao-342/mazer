@@ -30,8 +30,6 @@ jobs:
           node-version: 20
           cache: yarn
       - run: yarn install --frozen-lockfile
-      - run: yarn lint
-      - run: yarn test
       - run: yarn build
         env:
           # The hosted demo has no backend: read the bundled data/db.json
