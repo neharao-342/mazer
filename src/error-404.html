@@ -1,14 +1,21 @@
-{% set title = '404' %}
+{% set title = 'Page not found' %}
 {% extends 'src/layouts/error.html' %}
 {% block content %}
 
 <div class="error-page container">
     <div class="col-md-8 col-12 offset-md-2">
-        <div class="text-center">
-            <img class="img-error" src="assets/static/images/samples/error-404.svg" alt="Not Found">
-            <h1 class="error-title">Not Found</h1>
-            <p class='fs-5 text-gray-600'>The page you are looking not found.</p>
-            <a href="index.html" class="btn btn-lg btn-outline-primary mt-3">Go Home</a>
+        <div class="text-center py-5">
+            <a href="index.html" class="sp-logo mb-5" aria-label="ShopPulse home">
+                {% include "src/partials/logo-mark.html" %}
+                <span class="sp-logo__text">Shop<span>Pulse</span></span>
+            </a>
+            <div class="display-1 fw-bold mt-5" style="color:#5a4bda;letter-spacing:-.04em">404</div>
+            <h1 class="error-title mt-2">This page is out of stock</h1>
+            <p class="fs-5 text-muted mb-4">The page you are looking for doesn't exist or has been moved.</p>
+            <div class="d-flex gap-2 justify-content-center flex-wrap">
+                <a href="index.html" class="btn btn-lg btn-primary"><i class="bi bi-grid-1x2 me-2"></i>Back to dashboard</a>
+                <a href="orders.html" class="btn btn-lg btn-light">View orders</a>
+            </div>
         </div>
     </div>
 </div>

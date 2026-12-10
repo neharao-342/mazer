@@ -1,48 +1,62 @@
-{% set title = 'Login' %}
+{% set title = 'Sign in' %}
 
 {% extends 'src/layouts/auth.html' %}
 {% block content %}
-<div class="row h-100">
+<div class="row h-100 g-0">
     <div class="col-lg-5 col-12">
-        <div id="auth-left">
+        <main id="auth-left">
             <div class="auth-logo">
-                <a href="index.html"><img src="assets/static/images/logo/logo.svg" alt="Logo"></a>
+                <a href="index.html" class="sp-logo" aria-label="ShopPulse home">
+                    {% include "src/partials/logo-mark.html" %}
+                    <span class="sp-logo__text">Shop<span>Pulse</span></span>
+                </a>
             </div>
-            <h1 class="auth-title">Log in.</h1>
-            <p class="auth-subtitle mb-5">Log in with your data that you entered during registration.</p>
+            <h1 class="auth-title">Welcome back</h1>
+            <p class="auth-subtitle mb-4">Sign in to manage orders, products and customers.</p>
 
-            <form action="index.html">
+            <div class="demo-hint mb-4" role="note">
+                <i class="bi bi-info-circle me-1"></i><strong>Demo access:</strong> use
+                <code>admin@shoppulse.example</code> / <code>demo1234</code> (pre-filled).
+            </div>
+
+            <form id="login-form" novalidate>
                 <div class="form-group position-relative has-icon-left mb-4">
-                    <input type="text" class="form-control form-control-xl" placeholder="Username">
-                    <div class="form-control-icon">
-                        <i class="bi bi-person"></i>
-                    </div>
+                    <label for="login-email" class="visually-hidden">Email</label>
+                    <input type="email" id="login-email" name="email" class="form-control form-control-xl" placeholder="Email address" value="admin@shoppulse.example" required autocomplete="username">
+                    <div class="form-control-icon"><i class="bi bi-envelope"></i></div>
+                    <div class="invalid-feedback">Enter a valid email address.</div>
                 </div>
                 <div class="form-group position-relative has-icon-left mb-4">
-                    <input type="password" class="form-control form-control-xl" placeholder="Password">
-                    <div class="form-control-icon">
-                        <i class="bi bi-shield-lock"></i>
-                    </div>
+                    <label for="login-password" class="visually-hidden">Password</label>
+                    <input type="password" id="login-password" name="password" class="form-control form-control-xl" placeholder="Password" value="demo1234" required minlength="6" autocomplete="current-password">
+                    <div class="form-control-icon"><i class="bi bi-shield-lock"></i></div>
+                    <div class="invalid-feedback" id="password-error">Password must be at least 6 characters.</div>
                 </div>
                 <div class="form-check form-check-lg d-flex align-items-end">
-                    <input class="form-check-input me-2" type="checkbox" value="" id="flexCheckDefault">
-                    <label class="form-check-label text-gray-600" for="flexCheckDefault">
-                        Keep me logged in
-                    </label>
+                    <input class="form-check-input me-2" type="checkbox" value="1" id="remember" name="remember" checked>
+                    <label class="form-check-label text-gray-600" for="remember">Keep me signed in</label>
                 </div>
-                <button class="btn btn-primary btn-block btn-lg shadow-lg mt-5">Log in</button>
+                <button class="btn btn-primary btn-block btn-lg shadow-lg mt-5" type="submit" id="login-submit">
+                    <span class="spinner-border spinner-border-sm me-2 d-none" aria-hidden="true"></span>Sign in
+                </button>
             </form>
-            <div class="text-center mt-5 text-lg fs-4">
-                <p class="text-gray-600">Don't have an account? <a href="auth-register.html" class="font-bold">Sign
-                        up</a>.</p>
-                <p><a class="font-bold" href="auth-forgot-password.html">Forgot password?</a>.</p>
-            </div>
-        </div>
+            <p class="text-muted small mt-4 mb-0">This is a front-end assessment build: authentication is simulated in the browser.</p>
+        </main>
     </div>
     <div class="col-lg-7 d-none d-lg-block">
         <div id="auth-right">
-
+            <div class="auth-showcase">
+                <h2 class="mb-3">Your store, at a glance.</h2>
+                <p class="mb-4">ShopPulse turns raw orders into decisions — live revenue, inventory alerts and customer insights in one place.</p>
+                <div class="feature"><i class="bi bi-graph-up-arrow"></i><div><strong>Real-time sales analytics</strong><span>Revenue, AOV and order trends across any period.</span></div></div>
+                <div class="feature"><i class="bi bi-box-seam"></i><div><strong>Inventory that warns you</strong><span>Low-stock alerts before customers see "sold out".</span></div></div>
+                <div class="feature"><i class="bi bi-people"></i><div><strong>Know your customers</strong><span>Lifetime value and VIP segments, automatically.</span></div></div>
+            </div>
         </div>
     </div>
 </div>
+{% endblock %}
+
+{% block js %}
+<script type="module" src="assets/js/shoppulse/pages/login.js"></script>
 {% endblock %}
