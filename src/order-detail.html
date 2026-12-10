@@ -1,0 +1,72 @@
+{% set title = 'Order details' %}
+{% set subtitle = 'Loading order…' %}
+{% set filename = 'order-detail.html' %}
+{% set breadcrumb = [{ name: 'Orders', url: 'orders.html' }] %}
+
+{% extends 'src/layouts/app.html' %}
+
+{% block actions %}
+<a href="orders.html" class="btn btn-light"><i class="bi bi-arrow-left me-1"></i>Back</a>
+<button type="button" class="btn btn-light" id="print-invoice" disabled><i class="bi bi-printer me-1"></i>Print invoice</button>
+<div class="dropdown" id="status-menu"></div>
+{% endblock %}
+
+{% block content %}
+<div class="page-content" id="order-detail">
+    <div class="print-only mb-4" id="invoice-header"></div>
+    <div class="row">
+        <div class="col-12 col-lg-8">
+            <div class="card table-card">
+                <div class="card-header pb-3">
+                    <h4>Items</h4>
+                    <span id="order-status-badge"></span>
+                </div>
+                <div class="card-body" id="order-items"></div>
+            </div>
+            <div class="card">
+                <div class="card-header"><h4>Order timeline</h4></div>
+                <div class="card-body" id="order-timeline"></div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-4">
+            <div class="card">
+                <div class="card-header"><h4>Customer</h4></div>
+                <div class="card-body" id="order-customer"></div>
+            </div>
+            <div class="card">
+                <div class="card-header"><h4>Payment &amp; delivery</h4></div>
+                <div class="card-body" id="order-payment"></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block modals %}
+<div class="modal fade" id="status-modal" tabindex="-1" aria-labelledby="status-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="status-form" novalidate>
+            <div class="modal-header">
+                <h5 class="modal-title" id="status-modal-title">Update status</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-3" id="status-modal-text"></p>
+                <label for="status-note" class="form-label">Note for the timeline <span class="text-muted">(optional)</span></label>
+                <textarea id="status-note" class="form-control" rows="3" maxlength="200" placeholder="e.g. Shipped via BlueDart, AWB 1234567890"></textarea>
+                <div class="form-text"><span id="status-note-count">0</span>/200</div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="status-submit">
+                    <span class="spinner-border spinner-border-sm me-1 d-none" aria-hidden="true"></span>Confirm
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script type="module" src="assets/js/shoppulse/pages/order-detail.js"></script>
+{% endblock %}
