@@ -1,0 +1,215 @@
+{% set title = 'Settings' %}
+{% set subtitle = 'Store details, preferences and where the dashboard reads its data from.' %}
+{% set filename = 'settings.html' %}
+{% set breadcrumb = [] %}
+
+{% extends 'src/layouts/app.html' %}
+
+{% block content %}
+<div class="page-content">
+    <div class="row">
+        <div class="col-12 col-lg-3">
+            <div class="card position-sticky" style="top:6.5rem">
+                <div class="card-body p-2">
+                    <nav class="list-group settings-nav" aria-label="Settings sections">
+                        <a class="list-group-item list-group-item-action active" href="#store"><i class="bi bi-shop me-2"></i>Store profile</a>
+                        <a class="list-group-item list-group-item-action" href="#preferences"><i class="bi bi-bell me-2"></i>Notifications</a>
+                        <a class="list-group-item list-group-item-action" href="#profile"><i class="bi bi-person me-2"></i>My profile</a>
+                        <a class="list-group-item list-group-item-action" href="#appearance"><i class="bi bi-palette me-2"></i>Appearance</a>
+                        <a class="list-group-item list-group-item-action" href="#data-source"><i class="bi bi-database me-2"></i>Data source</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-9">
+            <!-- Store profile -->
+            <section class="card" id="store" aria-labelledby="store-title">
+                <div class="card-header"><div><h4 id="store-title">Store profile</h4><div class="card-subtitle">Shown on invoices and customer emails.</div></div></div>
+                <div class="card-body">
+                    <form id="store-form" novalidate>
+                        <fieldset disabled class="row g-3">
+                            <div class="col-md-6">
+                                <label for="s-storeName" class="form-label">Store name <span class="text-danger">*</span></label>
+                                <input id="s-storeName" name="storeName" class="form-control" required minlength="2" maxlength="60">
+                                <div class="invalid-feedback">Store name is required.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="s-legalName" class="form-label">Legal name</label>
+                                <input id="s-legalName" name="legalName" class="form-control" maxlength="80">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="s-supportEmail" class="form-label">Support email <span class="text-danger">*</span></label>
+                                <input id="s-supportEmail" name="supportEmail" type="email" class="form-control" required>
+                                <div class="invalid-feedback">Enter a valid email address.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="s-phone" class="form-label">Phone</label>
+                                <input id="s-phone" name="phone" type="tel" class="form-control" pattern="[0-9+ \(\)\-]{7,20}">
+                                <div class="invalid-feedback">Use digits, spaces, + and dashes only.</div>
+                            </div>
+                            <div class="col-12">
+                                <label for="s-address" class="form-label">Registered address</label>
+                                <textarea id="s-address" name="address" class="form-control" rows="2" maxlength="200"></textarea>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="s-gstin" class="form-label">GSTIN</label>
+                                <input id="s-gstin" name="gstin" class="form-control text-uppercase" pattern="[0-9]{2}[A-Za-z]{5}[0-9]{4}[A-Za-z][0-9A-Za-z]Z[0-9A-Za-z]" placeholder="29ABCDE1234F1Z5">
+                                <div class="invalid-feedback">Enter a valid 15-character GSTIN.</div>
+                            </div>
+                            <div class="col-6 col-md-4">
+                                <label for="s-currency" class="form-label">Currency</label>
+                                <select id="s-currency" name="currency" class="form-select">
+                                    <option value="INR">INR — Indian Rupee</option>
+                                    <option value="USD">USD — US Dollar</option>
+                                    <option value="EUR">EUR — Euro</option>
+                                    <option value="GBP">GBP — British Pound</option>
+                                </select>
+                            </div>
+                            <div class="col-6 col-md-4">
+                                <label for="s-locale" class="form-label">Number format</label>
+                                <select id="s-locale" name="locale" class="form-select">
+                                    <option value="en-IN">India (1,00,000)</option>
+                                    <option value="en-US">US (100,000)</option>
+                                    <option value="en-GB">UK (100,000)</option>
+                                    <option value="de-DE">Germany (100.000)</option>
+                                </select>
+                            </div>
+                            <div class="col-6 col-md-4">
+                                <label for="s-taxRate" class="form-label">GST rate (%)</label>
+                                <input id="s-taxRate" name="taxRate" type="number" min="0" max="28" step="0.5" class="form-control" required>
+                                <div class="invalid-feedback">Between 0 and 28.</div>
+                            </div>
+                            <div class="col-6 col-md-4">
+                                <label for="s-freeShippingThreshold" class="form-label">Free shipping above</label>
+                                <input id="s-freeShippingThreshold" name="freeShippingThreshold" type="number" min="0" step="1" class="form-control" required>
+                                <div class="invalid-feedback">Must be 0 or more.</div>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <label for="s-lowStockThreshold" class="form-label">Low-stock alert below</label>
+                                <input id="s-lowStockThreshold" name="lowStockThreshold" type="number" min="1" max="500" step="1" class="form-control" required>
+                                <div class="invalid-feedback">Between 1 and 500 units.</div>
+                            </div>
+                            <div class="col-12 d-flex justify-content-end gap-2">
+                                <button type="reset" class="btn btn-light">Discard changes</button>
+                                <button type="submit" class="btn btn-primary"><span class="spinner-border spinner-border-sm me-1 d-none" aria-hidden="true"></span>Save store profile</button>
+                            </div>
+                        </fieldset>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Notifications -->
+            <section class="card" id="preferences" aria-labelledby="pref-title">
+                <div class="card-header"><div><h4 id="pref-title">Notifications</h4><div class="card-subtitle">Changes are saved automatically.</div></div></div>
+                <div class="card-body">
+                    <div class="list-group list-group-flush" id="preference-list">
+                        <label class="list-group-item d-flex justify-content-between align-items-center px-0 gap-3">
+                            <span><span class="fw-semibold d-block">New orders</span><span class="cell-sub">Alert me when a customer places an order.</span></span>
+                            <span class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" data-pref="notifyOnNewOrder" disabled></span>
+                        </label>
+                        <label class="list-group-item d-flex justify-content-between align-items-center px-0 gap-3">
+                            <span><span class="fw-semibold d-block">Low stock</span><span class="cell-sub">Alert me when a product falls below the low-stock threshold.</span></span>
+                            <span class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" data-pref="notifyOnLowStock" disabled></span>
+                        </label>
+                        <label class="list-group-item d-flex justify-content-between align-items-center px-0 gap-3">
+                            <span><span class="fw-semibold d-block">Weekly report</span><span class="cell-sub">Email a sales summary every Monday morning.</span></span>
+                            <span class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" data-pref="weeklyReport" disabled></span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile -->
+            <section class="card" id="profile" aria-labelledby="profile-title">
+                <div class="card-header"><h4 id="profile-title">My profile</h4></div>
+                <div class="card-body">
+                    <form id="profile-form" novalidate>
+                        <fieldset disabled class="row g-3 align-items-end">
+                            <div class="col-auto"><div class="avatar avatar-xl"><img src="assets/static/images/faces/2.jpg" alt="" id="profile-avatar"></div></div>
+                            <div class="col-md">
+                                <label for="p-name" class="form-label">Full name <span class="text-danger">*</span></label>
+                                <input id="p-name" name="name" class="form-control" required minlength="2" maxlength="60">
+                                <div class="invalid-feedback">Name is required.</div>
+                            </div>
+                            <div class="col-md">
+                                <label for="p-email" class="form-label">Email <span class="text-danger">*</span></label>
+                                <input id="p-email" name="email" type="email" class="form-control" required>
+                                <div class="invalid-feedback">Enter a valid email address.</div>
+                            </div>
+                            <div class="col-md">
+                                <label for="p-role" class="form-label">Role</label>
+                                <input id="p-role" name="role" class="form-control" maxlength="40">
+                            </div>
+                            <div class="col-12 d-flex justify-content-end">
+                                <button type="submit" class="btn btn-primary"><span class="spinner-border spinner-border-sm me-1 d-none" aria-hidden="true"></span>Save profile</button>
+                            </div>
+                        </fieldset>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Appearance -->
+            <section class="card" id="appearance" aria-labelledby="appearance-title">
+                <div class="card-header"><h4 id="appearance-title">Appearance</h4></div>
+                <div class="card-body">
+                    <div class="row g-3" role="radiogroup" aria-label="Theme">
+                        <div class="col-md-4"><label class="source-option"><input class="form-check-input" type="radio" name="theme" value="light"><span><span class="fw-semibold d-block"><i class="bi bi-sun me-1"></i>Light</span><span class="cell-sub">Bright and airy.</span></span></label></div>
+                        <div class="col-md-4"><label class="source-option"><input class="form-check-input" type="radio" name="theme" value="dark"><span><span class="fw-semibold d-block"><i class="bi bi-moon-stars me-1"></i>Dark</span><span class="cell-sub">Easy on the eyes at night.</span></span></label></div>
+                        <div class="col-md-4"><label class="source-option"><input class="form-check-input" type="radio" name="theme" value="system"><span><span class="fw-semibold d-block"><i class="bi bi-display me-1"></i>System</span><span class="cell-sub">Follow the OS setting.</span></span></label></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Data source -->
+            <section class="card" id="data-source" aria-labelledby="ds-title">
+                <div class="card-header">
+                    <div><h4 id="ds-title">Data source</h4><div class="card-subtitle">Every page reads from the same service layer; only the adapter changes.</div></div>
+                    <span class="source-indicator" id="ds-active" data-source=""><span class="dot"></span><span class="label">Detecting…</span></span>
+                </div>
+                <div class="card-body">
+                    <form id="source-form">
+                        <div class="row g-3 mb-3" role="radiogroup" aria-label="Data source">
+                            <div class="col-md-4">
+                                <label class="source-option">
+                                    <input class="form-check-input" type="radio" name="source" value="auto">
+                                    <span><span class="fw-semibold d-block">Automatic</span><span class="cell-sub">Use the REST API when it is running locally, otherwise the static JSON file.</span></span>
+                                </label>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="source-option">
+                                    <input class="form-check-input" type="radio" name="source" value="api">
+                                    <span><span class="fw-semibold d-block">REST API</span><span class="cell-sub">json-server mock API at <code id="ds-api-url"></code></span></span>
+                                </label>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="source-option">
+                                    <input class="form-check-input" type="radio" name="source" value="json">
+                                    <span><span class="fw-semibold d-block">Static JSON</span><span class="cell-sub"><code>data/db.json</code> — edits are kept in this browser only.</span></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2 align-items-center">
+                            <button type="submit" class="btn btn-primary">Apply &amp; reload</button>
+                            <button type="button" class="btn btn-light" id="test-api"><i class="bi bi-plug me-1"></i>Test API connection</button>
+                            <span class="small" id="test-result" aria-live="polite"></span>
+                        </div>
+                    </form>
+                    <hr class="my-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                        <div>
+                            <div class="fw-semibold">Local demo changes</div>
+                            <div class="cell-sub" id="local-changes">—</div>
+                        </div>
+                        <button type="button" class="btn btn-outline-danger" id="reset-local"><i class="bi bi-arrow-counterclockwise me-1"></i>Reset demo data</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script type="module" src="assets/js/shoppulse/pages/settings.js"></script>
+{% endblock %}
